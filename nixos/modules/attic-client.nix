@@ -73,6 +73,11 @@ in
         Restart = "on-failure";
         RestartSec = 10;
       };
+      # Query the store through the nix daemon. Running `attic watch-store` as
+      # root opens the LocalStore directly and holds a shared lock on
+      # db/big-lock for its whole lifetime, which deadlocks any store schema
+      # migration (e.g. the 26.11 Nix bump) that needs the exclusive lock.
+      environment.NIX_REMOTE = "daemon";
     };
   };
 }

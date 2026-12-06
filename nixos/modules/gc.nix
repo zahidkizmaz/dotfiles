@@ -1,11 +1,9 @@
 { ... }:
 {
-  # Optimize storage and automatic scheduled GC running
-  # If you want to run GC manually, use commands:
-  # `nix-store --optimize` for finding and eliminating redundant copies of identical store paths
-  # `nix-store --gc` for optimizing the nix store and removing unreferenced and obsolete store paths
-  # `nix-collect-garbage -d` for deleting old generations of user profiles
-  nix.optimise.automatic = true;
+  # Automatic scheduled GC. The store is already hard-linked from substitution,
+  # and `nix.optimise.automatic` holds the exclusive store lock for a long time,
+  # which blocks nixos-rebuild activation ("waiting for exclusive access to the
+  # Nix store"). If you ever want to dedupe manually: `nix-store --optimise`.
   nix.gc = {
     automatic = true;
     dates = "weekly";

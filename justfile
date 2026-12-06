@@ -56,5 +56,40 @@ gen-pi4b-sd-image:
 gen-pi5-sd-image:
     nix build .#nixosConfigurations.pi5.config.system.build.sdImage -o ./pi5.sd
 
-deploy host flake="":
-    nixos-rebuild --flake ~/dotfiles#{{ if flake != "" { flake } else { host } }} --target-host {{ host }} switch --sudo --ask-sudo-password
+# current machine's NixOS configuration name (matches its hostname)
+hostname := `hostname`
+
+# Build a host's config and show the package diff vs the running system
+# run on the target host itself
+diff host=hostname:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    new=$(nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel --no-link --print-out-paths)
+    nvd diff /run/current-system "$new"
+
+# Update flake inputs, then show the resulting package diff
+update:
+    nix flake update
+    just diff
+
+# Build, show the diff, and switch this machine
+switch host=hostname:
+    nh os switch --hostname {{ host }} --diff always
+
+# Build, show the diff, and set this machine to boot into the new config (no live switch)
+boot host=hostname:
+    nh os boot --hostname {{ host }} --diff always
+
+# Deploy to a remote host over SSH, showing the package diff
+# pass diff=never for the first deploy to a host whose running system lacks dix
+# and whose closure isn't in the local store
+deploy host flake="" diff="always":
+    nh os switch --hostname {{ if flake != "" { flake } else { host } }} --target-host {{ host }} --diff {{ diff }}
+
+# Deploy to a remote host and make it boot into the new config (no live switch)
+deploy-boot host flake="" diff="always":
+    nh os boot --hostname {{ if flake != "" { flake } else { host } }} --target-host {{ host }} --diff {{ diff }}
+
+# Validate the whole flake across all systems
+check:
+    nix flake check --all-systems

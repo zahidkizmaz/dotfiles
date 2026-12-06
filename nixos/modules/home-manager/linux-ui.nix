@@ -14,9 +14,9 @@ in
     flavor = "mocha";
     accent = "pink";
 
-    # Don't override all app settings automatically
-    # Enable one by one
-    enable = false;
+    # Don't override all app settings automatically; enable ports one by one.
+    autoEnable = false;
+    enable = true;
     kvantum.enable = true;
     btop.enable = true;
     eza.enable = true;
@@ -67,6 +67,7 @@ in
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     name = "rose-pine-hyprcursor";

@@ -53,7 +53,7 @@ in
         services.matrix-continuwuity = {
           enable = true;
           admin.enable = true;
-          package = pkgs.matrix-continuwuity_latest;
+          package = pkgs.matrix-continuwuity;
           settings.global = {
             # Tailnet MagicDNS name; also what Element is configured with.
             server_name = "matrix.quoll-ratio.ts.net";

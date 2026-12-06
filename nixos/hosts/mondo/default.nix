@@ -1,6 +1,7 @@
-{ inputs, stateVersion, ... }:
+{ inputs, ... }:
 let
   system = "aarch64-darwin";
+  stateVersion = "26.05";
 in
 inputs.nix-darwin.lib.darwinSystem {
   modules = [

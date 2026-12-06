@@ -1,11 +1,7 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs, inputs, ... }:
 let
   pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
+  # https://github.com/noctalia-dev/noctalia-greeter/pull/183
   # PR #183: start fingerprint auth without pressing Enter. Not merged yet, so
   # track the fork's `fingerprint-autostart` branch instead of the released
   # version from unstable. The fork is still 1.7.0; keep version in sync so
@@ -22,17 +18,6 @@ let
   });
 in
 {
-  # The noctalia-greeter module is not in 26.05 yet, so import it from unstable.
-  imports = [
-    "${inputs.nixpkgs-unstable}/nixos/modules/services/display-managers/noctalia-greeter.nix"
-  ];
-
-  # Only exists in unstable; 26.05 installs the pkexec wrapper unconditionally.
-  options.security.polkit.enablePkexecWrapper = lib.mkOption {
-    type = lib.types.bool;
-    default = true;
-  };
-
   config.services.displayManager.noctalia-greeter = {
     enable = true;
     package = noctalia-greeter;

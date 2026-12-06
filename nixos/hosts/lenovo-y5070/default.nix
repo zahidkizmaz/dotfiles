@@ -1,6 +1,7 @@
-{ inputs, stateVersion, ... }:
+{ inputs, ... }:
 let
   system = "x86_64-linux";
+  stateVersion = "26.05";
 in
 inputs.nixpkgs.lib.nixosSystem {
   system = "${system}";

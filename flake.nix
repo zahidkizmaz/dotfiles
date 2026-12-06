@@ -20,7 +20,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixos-hardware.url = "github:nixos/nixos-hardware";
@@ -31,19 +31,19 @@
 
     firefox-addons.url = "sourcehut:~rycee/nur-expressions?dir=pkgs/firefox-addons";
 
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     hangar.url = "github:zahidkizmaz/hangar";
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -68,7 +68,6 @@
   outputs =
     { nixpkgs-unstable, ... }@inputs:
     let
-      stateVersion = "26.05";
       forDefaultSystems = nixpkgs-unstable.lib.genAttrs [
         "aarch64-darwin"
         "aarch64-linux"
@@ -77,33 +76,15 @@
     in
     {
       nixosConfigurations = {
-        fw13-amd = import ./nixos/hosts/fw13-amd {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
-        lenovo-y5070 = import ./nixos/hosts/lenovo-y5070 {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
-        nuc-g5 = import ./nixos/hosts/nuc-g5 {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
-        pi4b = import ./nixos/hosts/pi4b {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
-        pi5 = import ./nixos/hosts/pi5 {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
-        sgo2 = import ./nixos/hosts/sgo2 {
-          stateVersion = stateVersion;
-          inherit inputs;
-        };
+        fw13-amd = import ./nixos/hosts/fw13-amd { inherit inputs; };
+        lenovo-y5070 = import ./nixos/hosts/lenovo-y5070 { inherit inputs; };
+        nuc-g5 = import ./nixos/hosts/nuc-g5 { inherit inputs; };
+        pi4b = import ./nixos/hosts/pi4b { inherit inputs; };
+        pi5 = import ./nixos/hosts/pi5 { inherit inputs; };
+        sgo2 = import ./nixos/hosts/sgo2 { inherit inputs; };
       };
       darwinConfigurations = {
-        MONDO-1192 = import ./nixos/hosts/mondo { inherit inputs stateVersion; };
+        MONDO-1192 = import ./nixos/hosts/mondo { inherit inputs; };
       };
 
       templates = {

@@ -1,4 +1,7 @@
-{ inputs, stateVersion, ... }:
+{ inputs, ... }:
+let
+  stateVersion = "26.05";
+in
 inputs.nixos-raspberrypi.lib.nixosSystem {
   modules = [
     inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.base

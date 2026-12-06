@@ -24,9 +24,9 @@
   services = {
     udisks2.enable = true;
     upower.enable = true;
-    scx = {
+    scx-loader = {
       enable = true;
-      scheduler = "scx_cosmos";
+      config.default_sched = "scx_cosmos";
     };
   };
 }
