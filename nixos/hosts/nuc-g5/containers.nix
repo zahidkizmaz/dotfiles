@@ -7,8 +7,15 @@
   ];
 
   # Auto-create bind mount host directories
+  # media dirs group-writable (`users`) so the jellyfin container can write
+  # artwork/subtitles/trickplay back into the library.
   systemd.tmpfiles.rules = [
     "d /home/${user}/books 0755 ${user} users -"
+    "d /home/${user}/media 0775 ${user} users -"
+    "d /home/${user}/media/movies 0775 ${user} users -"
+    "d /home/${user}/media/tvshows 0775 ${user} users -"
+    "d /home/${user}/media/music 0775 ${user} users -"
+    "d /home/${user}/media/photos 0775 ${user} users -"
   ];
 
   # Host networking (NAT + host tailscale)
@@ -101,6 +108,10 @@
       matrix = {
         enable = true;
         hostname = "matrix";
+      };
+      jellyfin = {
+        enable = true;
+        hostname = "jellyfin";
       };
     };
 
@@ -197,6 +208,11 @@
           name = "opengym";
           containerPath = "/var/lib/opengym/data";
           backupFolderName = "opengym";
+        }
+        {
+          name = "jellyfin";
+          containerPath = "/var/lib/jellyfin";
+          backupFolderName = "jellyfin";
         }
       ];
     };

@@ -141,6 +141,11 @@
             cname = "matrix";
             ip = "192.168.100.34";
           };
+          jellyfin = {
+            path = ./jellyfin.nix;
+            cname = "jellyfin";
+            ip = "192.168.100.35";
+          };
         };
 
         enabledContainers = lib.filterAttrs (_: c: c.enable) config.appContainers.containers;

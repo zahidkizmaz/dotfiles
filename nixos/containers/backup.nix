@@ -87,6 +87,7 @@ in
           paths = [
             cfg.hostBackupFolder
             "/home/${user}/music"
+            "/home/${user}/media"
           ];
           repository = if t.type == "local" then "${t.mountPath}/backups/" else "rclone:${t.remotePath}";
           timerConfig = {
