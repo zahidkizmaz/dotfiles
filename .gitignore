@@ -314,3 +314,15 @@ pi/*
 !pi/.pi/agent/
 !pi/.pi/agent/settings.json
 !pi/.pi/agent/AGENTS.md
+
+# opencode runtime/state (service.json holds a plaintext password)
+opencode/.config/opencode/cli.json
+opencode/.config/opencode/service*.json
+opencode/.config/opencode/auth.json
+opencode/.config/opencode/*.bak
+
+# opencode plugin install artifacts
+opencode/.config/opencode/package.json
+opencode/.config/opencode/package-lock.json
+opencode/.config/opencode/bun.lock
+opencode/.config/opencode/node_modules/
