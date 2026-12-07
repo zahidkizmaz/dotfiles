@@ -10,6 +10,9 @@
         "--force-cleanup"
       ];
     };
+    brews = [
+      "sf"
+    ];
     casks = [
       "android-studio"
       "bettercapture"
@@ -19,7 +22,6 @@
       "keepingyouawake"
       "orbstack"
       "raycast"
-      "salesforce-cli"
     ];
   };
 }
