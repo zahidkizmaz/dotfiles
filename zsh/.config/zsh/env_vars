@@ -48,3 +48,4 @@ export TERM=xterm-256color
 #--------------------------
 export HOME_ASSISTANT_TOKEN="$(cat /run/agenix/hass-mcp-key 2>/dev/null)"
 export GRAFANA_SERVICE_ACCOUNT_TOKEN="$(cat /run/agenix/grafana-sa-token 2>/dev/null)"
+export TRILIUM_MCP_TOKEN="$(cat /run/agenix/trilium-mcp-token 2>/dev/null)"

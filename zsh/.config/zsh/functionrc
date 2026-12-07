@@ -210,6 +210,7 @@ function pibox() {
     --setenv TMPDIR /tmp
     --setenv GRAFANA_SERVICE_ACCOUNT_TOKEN "${GRAFANA_SERVICE_ACCOUNT_TOKEN:-}"
     --setenv HOME_ASSISTANT_TOKEN "${HOME_ASSISTANT_TOKEN:-}"
+    --setenv TRILIUM_MCP_TOKEN "${TRILIUM_MCP_TOKEN:-}"
     pi "$@"
   )
 

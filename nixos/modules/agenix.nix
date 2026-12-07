@@ -20,6 +20,10 @@
         file = ../secrets/hass-mcp-key.age;
         owner = user;
       };
+      trilium-mcp-token = {
+        file = ../secrets/trilium-mcp-token.age;
+        owner = user;
+      };
     };
   };
 }

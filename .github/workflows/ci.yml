@@ -6,14 +6,14 @@ on: # yamllint disable-line rule:truthy
     paths:
       - "**.nix"
       - "flake.lock"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
   pull_request:
     branches:
       - main
     paths:
       - "**.nix"
       - "flake.lock"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
 
 jobs:
   check:

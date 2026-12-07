@@ -89,6 +89,10 @@ in
     lab
     pi5
   ];
+  "trilium-mcp-token.age".publicKeys = [
+    fw13
+    lab
+  ];
   "agent-vault-proxy-token.age".publicKeys = [
     lab
   ];

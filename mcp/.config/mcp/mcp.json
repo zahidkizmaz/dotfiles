@@ -52,6 +52,13 @@
         "HOMEASSISTANT_TOKEN": "${HOME_ASSISTANT_TOKEN}"
       },
       "description": "Control and inspect Home Assistant entities, devices, and automations."
+    },
+    "trilium": {
+      "url": "https://notes.quoll-ratio.ts.net/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TRILIUM_MCP_TOKEN}"
+      },
+      "description": "Search and read your Trilium notes."
     }
   }
 }
