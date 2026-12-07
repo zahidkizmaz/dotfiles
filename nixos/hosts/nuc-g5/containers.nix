@@ -113,6 +113,10 @@
         enable = true;
         hostname = "jellyfin";
       };
+      bao = {
+        enable = true;
+        hostname = "bao";
+      };
     };
 
     # Backup with multiple targets (local drive + filen remote)
@@ -213,6 +217,11 @@
           name = "jellyfin";
           containerPath = "/var/lib/jellyfin";
           backupFolderName = "jellyfin";
+        }
+        {
+          name = "bao";
+          containerPath = "/var/lib/openbao";
+          backupFolderName = "bao";
         }
       ];
     };

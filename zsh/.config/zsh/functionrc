@@ -182,6 +182,8 @@ function pibox() {
     --tmpfs /tmp
     --dir "$HOME"
     --bind "$HOME/.pi" "$HOME/.pi"
+    --dir /run
+    --ro-bind-try /run/openbao-agent /run/openbao-agent
     --dir "$HOME/.config"
   )
   for d in "${stow_dirs[@]}"; do
@@ -210,7 +212,6 @@ function pibox() {
     --setenv TMPDIR /tmp
     --setenv GRAFANA_SERVICE_ACCOUNT_TOKEN "${GRAFANA_SERVICE_ACCOUNT_TOKEN:-}"
     --setenv HOME_ASSISTANT_TOKEN "${HOME_ASSISTANT_TOKEN:-}"
-    --setenv TRILIUM_MCP_TOKEN "${TRILIUM_MCP_TOKEN:-}"
     pi "$@"
   )
 

@@ -93,6 +93,17 @@ in
     fw13
     lab
   ];
+  "openbao-approle-fw13-role-id.age".publicKeys = [
+    fw13
+    lab
+  ];
+  "openbao-approle-fw13-secret-id.age".publicKeys = [
+    fw13
+    lab
+  ];
+  "openbao-seal-key.age".publicKeys = [
+    lab
+  ];
   "agent-vault-proxy-token.age".publicKeys = [
     lab
   ];

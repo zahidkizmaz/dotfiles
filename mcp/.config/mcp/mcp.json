@@ -56,7 +56,7 @@
     "trilium": {
       "url": "https://notes.quoll-ratio.ts.net/mcp",
       "headers": {
-        "Authorization": "Bearer ${TRILIUM_MCP_TOKEN}"
+        "Authorization": "!echo -n 'Bearer '$(cat /run/openbao-agent/mcp-trilium)"
       },
       "description": "Search and read your Trilium notes."
     }

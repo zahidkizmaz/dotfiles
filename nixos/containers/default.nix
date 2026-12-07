@@ -146,6 +146,11 @@
             cname = "jellyfin";
             ip = "192.168.100.35";
           };
+          bao = {
+            path = ./openbao.nix;
+            cname = "bao";
+            ip = "192.168.100.36";
+          };
         };
 
         enabledContainers = lib.filterAttrs (_: c: c.enable) config.appContainers.containers;

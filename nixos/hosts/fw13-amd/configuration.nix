@@ -69,6 +69,11 @@
   time.timeZone = "Europe/Berlin";
 
   atticClient.enable = true;
+  openbaoAgent = {
+    enable = true;
+    role = "fw13";
+    secrets.trilium = "secret/data/mcp/trilium";
+  };
 
   system.stateVersion = stateVersion;
 }

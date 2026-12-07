@@ -83,14 +83,6 @@
         "HOMEASSISTANT_URL": "https://home.quoll-ratio.ts.net",
         "HOMEASSISTANT_TOKEN": "{env:HOME_ASSISTANT_TOKEN}"
       }
-    },
-    "trilium": {
-      "type": "remote",
-      "url": "https://notes.quoll-ratio.ts.net/mcp",
-      "enabled": true,
-      "headers": {
-        "Authorization": "Bearer {env:TRILIUM_MCP_TOKEN}"
-      }
     }
   },
   "permission": {
