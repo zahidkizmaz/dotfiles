@@ -53,12 +53,12 @@
       },
       "description": "Control and inspect Home Assistant entities, devices, and automations."
     },
-    "trilium": {
-      "url": "https://notes.quoll-ratio.ts.net/mcp",
+    "mcphub": {
+      "url": "https://mcp.quoll-ratio.ts.net/mcp/home-lab",
       "headers": {
-        "Authorization": "!echo -n 'Bearer '$(cat /run/openbao-agent/mcp-trilium)"
+        "Authorization": "!echo -n 'Bearer '$(cat /run/openbao-agent/mcp-mcphub)"
       },
-      "description": "Search and read your Trilium notes."
+      "description": "Unified MCP gateway for the home-lab group. Token read at connect time from OpenBao."
     }
   }
 }

@@ -326,3 +326,6 @@ opencode/.config/opencode/package.json
 opencode/.config/opencode/package-lock.json
 opencode/.config/opencode/bun.lock
 opencode/.config/opencode/node_modules/
+
+# VM disk images (never part of the flake source)
+*.qcow2

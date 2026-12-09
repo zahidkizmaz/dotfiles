@@ -117,6 +117,10 @@
         enable = true;
         hostname = "bao";
       };
+      mcphub = {
+        enable = true;
+        hostname = "mcp";
+      };
     };
 
     # Backup with multiple targets (local drive + filen remote)
@@ -222,6 +226,11 @@
           name = "bao";
           containerPath = "/var/lib/openbao";
           backupFolderName = "bao";
+        }
+        {
+          name = "mcphub";
+          containerPath = "/var/lib/mcphub";
+          backupFolderName = "mcphub";
         }
       ];
     };

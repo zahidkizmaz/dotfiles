@@ -107,4 +107,7 @@ in
   "agent-vault-proxy-token.age".publicKeys = [
     lab
   ];
+  "mcphub-env.age".publicKeys = [
+    lab
+  ];
 }

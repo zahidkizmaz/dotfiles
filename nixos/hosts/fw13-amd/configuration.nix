@@ -72,7 +72,10 @@
   openbaoAgent = {
     enable = true;
     role = "fw13";
-    secrets.trilium = "secret/data/mcp/trilium";
+    secrets = {
+      trilium = "secret/data/mcp/trilium";
+      mcphub = "secret/data/mcp/mcphub/fw13";
+    };
   };
 
   system.stateVersion = stateVersion;

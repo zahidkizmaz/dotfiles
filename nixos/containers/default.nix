@@ -151,6 +151,11 @@
             cname = "bao";
             ip = "192.168.100.36";
           };
+          mcphub = {
+            path = ./mcphub.nix;
+            cname = "mcphub";
+            ip = "192.168.100.37";
+          };
         };
 
         enabledContainers = lib.filterAttrs (_: c: c.enable) config.appContainers.containers;
