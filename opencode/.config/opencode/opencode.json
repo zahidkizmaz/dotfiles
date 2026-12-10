@@ -53,36 +53,6 @@
         "github:utensils/mcp-nixos",
         "--"
       ]
-    },
-    "grafana": {
-      "type": "local",
-      "command": [
-        "docker",
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "GRAFANA_URL",
-        "-e",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN",
-        "grafana/mcp-grafana",
-        "-t",
-        "stdio"
-      ],
-      "environment": {
-        "GRAFANA_URL": "https://monitoring.quoll-ratio.ts.net",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "{env:GRAFANA_SERVICE_ACCOUNT_TOKEN}"
-      }
-    },
-    "homeassistant": {
-      "type": "local",
-      "command": [
-        "ha-mcp"
-      ],
-      "environment": {
-        "HOMEASSISTANT_URL": "https://home.quoll-ratio.ts.net",
-        "HOMEASSISTANT_TOKEN": "{env:HOME_ASSISTANT_TOKEN}"
-      }
     }
   },
   "permission": {

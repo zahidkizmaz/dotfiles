@@ -210,8 +210,6 @@ function pibox() {
     --setenv LOCALE_ARCHIVE "$locale_archive"
     --setenv XDG_RUNTIME_DIR /tmp
     --setenv TMPDIR /tmp
-    --setenv GRAFANA_SERVICE_ACCOUNT_TOKEN "${GRAFANA_SERVICE_ACCOUNT_TOKEN:-}"
-    --setenv HOME_ASSISTANT_TOKEN "${HOME_ASSISTANT_TOKEN:-}"
     pi "$@"
   )
 

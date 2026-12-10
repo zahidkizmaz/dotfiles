@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -50,6 +51,8 @@ in
         mode = "0400";
       };
     };
+
+    environment.systemPackages = [ pkgs.openbao ];
 
     services.openbao-agent.instances.mcp = {
       user = "root";

@@ -79,16 +79,6 @@ in
     pi4b
     pi5
   ];
-  "grafana-sa-token.age".publicKeys = [
-    fw13
-    lab
-    pi4b
-  ];
-  "hass-mcp-key.age".publicKeys = [
-    fw13
-    lab
-    pi5
-  ];
   "trilium-mcp-token.age".publicKeys = [
     fw13
     lab
