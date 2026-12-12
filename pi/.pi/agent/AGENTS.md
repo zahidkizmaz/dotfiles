@@ -9,6 +9,8 @@ User-level context file — applies to every project and machine. Keep project-s
 - Read the relevant files/docs first — don't guess APIs, options, or attribute names.
 - Validate before applying (build / eval / dry-run).
 - Prefer declarative, config-as-code changes. Machines are Nix-managed (NixOS / nix-darwin); prefer the dotfiles flake over imperative edits.
+- Use available tools proactively: when an MCP tool or skill fits the task, reach for it without waiting to be told; don't fall back to shell/manual work just because it wasn't requested.
+- If `mcphub` MCP tools are available, run `mcphub_list_skills` before app-specific MCP work to see what skills exist, but only call `mcphub_get_skill` to load a full skill when it is actually needed — do not preload every skill.
 
 ## Context hygiene
 

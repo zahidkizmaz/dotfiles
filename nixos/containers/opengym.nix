@@ -14,8 +14,8 @@ let
   mediaPath = "/var/lib/opengym/media";
   projectDir = "/opt/opengym";
   opengymSrc = fetchGit {
-    url = "https://github.com/zahidkizmaz/openGym";
-    rev = "59ea86197d6d5a55cc016c11f67de428f18cfb14";
+    url = "https://github.com/DuarteSantos8/openGym";
+    rev = "97f0c91925106f505838e22e7cdc9ce49a323deb";
     shallow = true;
   };
   opengymEnv = ''
@@ -23,6 +23,9 @@ let
     ORIGIN=https://gym.quoll-ratio.ts.net
     RP_NAME=openGym
     WEB_PORT=${toString webPort}
+    NGINX_PORT=${toString webPort}
+    COMPOSE_PROFILES=mcp
+    MCP=on
   '';
 in
 {
@@ -89,9 +92,22 @@ in
             set -euo pipefail
             mkdir -p ${projectDir} ${dataPath} ${mediaPath}
             ${pkgs.rsync}/bin/rsync -a --delete \
-              --exclude=/data --exclude=/media --exclude=/.env --exclude=/.git \
+              --exclude=/data --exclude=/media --exclude=/coach-auth \
+              --exclude=/.env --exclude=/.git \
               ${opengymSrc}/ ${projectDir}/
-            printf %s ${lib.escapeShellArg opengymEnv} > ${projectDir}/.env
+            # nginx resolves the api/mcp service names at request time (variable
+            # proxy_pass), so it needs a resolver. Docker's embedded DNS
+            # (127.0.0.11) does not exist under Podman: aardvark-dns listens on
+            # the compose network's gateway. Ensure the network exists and read
+            # its gateway instead of hardcoding a subnet-dependent address.
+            net=opengym_default
+            ${pkgs.podman}/bin/podman network inspect "$net" >/dev/null 2>&1 \
+              || ${pkgs.podman}/bin/podman network create "$net" >/dev/null
+            gw=$(${pkgs.podman}/bin/podman network inspect "$net" --format '{{(index .Subnets 0).Gateway}}')
+            {
+              printf %s ${lib.escapeShellArg opengymEnv}
+              printf 'RESOLVER=%s\n' "$gw"
+            } > ${projectDir}/.env
             ${pkgs.coreutils}/bin/ln -sfn ${dataPath} ${projectDir}/data
             ${pkgs.coreutils}/bin/ln -sfn ${mediaPath} ${projectDir}/media
           '';
@@ -122,7 +138,7 @@ in
             # logging in); retry in background instead of blocking boot.
             Restart = "on-failure";
             RestartSec = 60;
-            ExecStart = "${pkgs.podman-compose}/bin/podman-compose -f ${projectDir}/docker-compose.yml up -d --build";
+            ExecStart = "${pkgs.podman-compose}/bin/podman-compose -f ${projectDir}/docker-compose.yml --profile mcp up -d --build";
             ExecStop = "${pkgs.podman-compose}/bin/podman-compose -f ${projectDir}/docker-compose.yml down";
           };
         };
@@ -132,6 +148,12 @@ in
 
           [containers]
           keyring = false
+        '';
+
+        # podman-compose builds upstream images that FROM unqualified short
+        # names (e.g. nginx/nginx-unprivileged, node). Resolve them via docker.io.
+        environment.etc."containers/registries.conf".text = ''
+          unqualified-search-registries = ["docker.io"]
         '';
 
         system.stateVersion = stateVersion;
