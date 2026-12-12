@@ -11,6 +11,8 @@ let
   port = 3000;
   lokiPort = 3100;
   prometheusPort = 9090;
+  lokiProxyPort = 3101;
+  prometheusProxyPort = 9091;
   domain = "${containerName}.quoll-ratio.ts.net";
 in
 {
@@ -50,12 +52,12 @@ in
           (import ../tailscale-serve.nix {
             inherit pkgs;
             tailscalePort = lokiPort;
-            localPort = lokiPort;
+            localPort = lokiProxyPort;
           })
           (import ../tailscale-serve.nix {
             inherit pkgs;
             tailscalePort = prometheusPort;
-            localPort = prometheusPort;
+            localPort = prometheusProxyPort;
           })
         ];
 
@@ -64,6 +66,53 @@ in
         };
 
         services = {
+          # Tailscale is transport only. nginx exposes the write endpoints and
+          # 403s everything else, so the read APIs are never reachable off-host:
+          # Grafana is the sole reader via loopback. Write auth is layered on
+          # later (see pi4b constraint); until then writes are open.
+          nginx = {
+            enable = true;
+            serverTokens = false;
+            clientMaxBodySize = "8m";
+            recommendedProxySettings = true;
+            commonHttpConfig = ''
+              client_body_timeout 15s;
+              client_header_timeout 15s;
+              keepalive_timeout 30s;
+              send_timeout 30s;
+              reset_timedout_connection on;
+            '';
+            virtualHosts."loki" = {
+              listen = [
+                {
+                  addr = "127.0.0.1";
+                  port = lokiProxyPort;
+                }
+              ];
+              locations."= /loki/api/v1/push" = {
+                extraConfig = ''
+                  limit_except POST { deny all; }
+                '';
+                proxyPass = "http://127.0.0.1:${toString lokiPort}";
+              };
+              locations."/".return = "403";
+            };
+            virtualHosts."prometheus" = {
+              listen = [
+                {
+                  addr = "127.0.0.1";
+                  port = prometheusProxyPort;
+                }
+              ];
+              locations."= /api/v1/write" = {
+                extraConfig = ''
+                  limit_except POST { deny all; }
+                '';
+                proxyPass = "http://127.0.0.1:${toString prometheusPort}";
+              };
+              locations."/".return = "403";
+            };
+          };
           prometheus = {
             enable = true;
             port = prometheusPort;
