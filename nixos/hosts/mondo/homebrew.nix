@@ -16,6 +16,7 @@
     casks = [
       "android-studio"
       "bettercapture"
+      "brave-browser"
       "camo-studio"
       "copyq"
       "hammerspoon"
