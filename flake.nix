@@ -64,6 +64,11 @@
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
     };
+
+    direnv-instant = {
+      url = "github:Mic92/direnv-instant";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
   outputs =
     { nixpkgs-unstable, ... }@inputs:

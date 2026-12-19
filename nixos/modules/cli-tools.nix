@@ -3,6 +3,9 @@ let
   pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
 in
 {
+  # Upstream tags the module class "nixos"; its options also exist on darwin.
+  imports = [ "${inputs.direnv-instant}/nixos.nix" ];
+
   programs = {
     direnv = {
       enable = true;
@@ -12,6 +15,8 @@ in
         package = pkgs-unstable.nix-direnv;
       };
     };
+
+    direnv-instant.enable = true;
   };
 
   environment.systemPackages = with pkgs-unstable; [
