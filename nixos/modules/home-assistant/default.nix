@@ -45,6 +45,7 @@ in
     ];
     customComponents = [
       pkgs-unstable.home-assistant-custom-components.dwd
+      pkgs-unstable.home-assistant-custom-components.ha_mcp_tools
     ];
     customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
       bubble-card
