@@ -157,6 +157,11 @@
             cname = "mcphub";
             ip = "192.168.100.37";
           };
+          papra = {
+            path = ./papra.nix;
+            cname = "papra";
+            ip = "192.168.100.38";
+          };
         };
 
         enabledContainers = lib.filterAttrs (_: c: c.enable) config.appContainers.containers;

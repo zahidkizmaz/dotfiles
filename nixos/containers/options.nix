@@ -125,6 +125,11 @@ in
               name = mkOption { type = types.str; };
               containerPath = mkOption { type = types.str; };
               backupFolderName = mkOption { type = types.str; };
+              stopService = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                description = "Systemd service inside the container to stop while copying files";
+              };
             };
           }
         );

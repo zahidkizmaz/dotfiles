@@ -121,6 +121,10 @@
         enable = true;
         hostname = "mcp";
       };
+      papra = {
+        enable = true;
+        hostname = "papra";
+      };
     };
 
     # Backup with multiple targets (local drive + filen remote)
@@ -231,6 +235,12 @@
           name = "mcphub";
           containerPath = "/var/lib/mcphub";
           backupFolderName = "mcphub";
+        }
+        {
+          name = "papra";
+          containerPath = "/var/lib/papra";
+          backupFolderName = "papra";
+          stopService = "papra";
         }
       ];
     };

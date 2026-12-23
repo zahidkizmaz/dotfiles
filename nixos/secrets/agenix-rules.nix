@@ -100,4 +100,7 @@ in
   "mcphub-env.age".publicKeys = [
     lab
   ];
+  "papra-env.age".publicKeys = [
+    lab
+  ];
 }
