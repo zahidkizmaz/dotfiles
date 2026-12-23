@@ -3,6 +3,7 @@
   localAddress,
   hostAddress,
   inputs,
+  pkgs-unstable,
   user,
   ...
 }:
@@ -32,11 +33,6 @@ in
         lib,
         ...
       }:
-      let
-        pkgs-unstable = import inputs.nixpkgs-unstable {
-          system = pkgs.stdenv.hostPlatform.system;
-        };
-      in
       {
         imports = [
           ./container-common.nix

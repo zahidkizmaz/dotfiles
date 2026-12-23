@@ -1,18 +1,11 @@
 {
   pkgs,
   inputs,
+  pkgs-unstable,
   ...
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  pkgs-unstable = import inputs.nixpkgs-unstable {
-    inherit system;
-    config.allowUnfreePredicate =
-      pkg:
-      builtins.elem (inputs.nixpkgs-unstable.lib.getName pkg) [
-        "android-studio"
-      ];
-  };
   llm-agents-pkgs = inputs.llm-agents.packages.${system};
 
   copyq-fix = pkgs.writeShellApplication {

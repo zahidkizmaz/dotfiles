@@ -20,6 +20,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ../../modules/gc.nix
     ../../modules/nh.nix
     ../../modules/nix-settings.nix
+    ../../modules/pkgs-unstable.nix
     ../../modules/podman.nix
     ../../modules/sound-pipewire.nix
     ../../modules/ssd.nix

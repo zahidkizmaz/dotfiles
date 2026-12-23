@@ -56,7 +56,7 @@
         enabled-extensions = with pkgs.gnomeExtensions; [
           applications-menu.extensionUuid
           removable-drive-menu.extensionUuid
-          window-gestures.extensionUuid
+          window-gestures-revived.extensionUuid
           caffeine.extensionUuid
         ];
       };

@@ -40,7 +40,7 @@
 
     gnome-tweaks
     # extensions
-    gnomeExtensions.window-gestures
+    gnomeExtensions.window-gestures-revived
     gnomeExtensions.caffeine
   ];
 }
