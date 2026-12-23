@@ -1,6 +1,5 @@
-{ pkgs, inputs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
   # https://github.com/noctalia-dev/noctalia-greeter/pull/183
   # PR #183: start fingerprint auth without pressing Enter. Not merged yet, so
   # track the fork's `fingerprint-autostart` branch instead of the released

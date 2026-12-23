@@ -1,15 +1,12 @@
 {
   config,
-  inputs,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }:
 let
   cfg = config.tailscaleExitNode;
-  pkgs-unstable = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-  };
 in
 {
   options.tailscaleExitNode = {

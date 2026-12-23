@@ -36,6 +36,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ../../modules/nix-settings.nix
     ../../modules/nvim.nix
     ../../modules/openbao-agent.nix
+    ../../modules/pkgs-unstable.nix
     ../../modules/podman.nix
     ../../modules/ppd.nix
     ../../modules/printer.nix

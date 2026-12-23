@@ -23,6 +23,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ../../modules/nh.nix
     ../../modules/nix-settings.nix
     ../../modules/nvim.nix
+    ../../modules/pkgs-unstable.nix
     ../../modules/sound-pipewire.nix
     ../../modules/ssd.nix
     ../../modules/ssh.nix

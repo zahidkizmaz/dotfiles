@@ -1,12 +1,10 @@
 {
   pkgs,
-  inputs,
+  pkgs-unstable,
   lib,
   ...
 }:
 let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-
   # nixpkgs' `ghostty` source build is Linux-only; on Darwin we use the
   # prebuilt universal binary (`ghostty-bin`).
   ghosttyPkg =

@@ -21,6 +21,7 @@ inputs.nixos-raspberrypi.lib.nixosSystem {
     ../../modules/nh.nix
     ../../modules/nix-settings.nix
     ../../modules/pi-resilience.nix
+    ../../modules/pkgs-unstable.nix
     ../../modules/ssh.nix
     ../../modules/tailscale-exit-node.nix
     ../../modules/vm-variant.nix

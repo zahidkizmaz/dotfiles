@@ -2,6 +2,7 @@
   config,
   lib,
   inputs,
+  pkgs-unstable,
   user,
   stateVersion,
   ...
@@ -168,6 +169,7 @@
             inherit
               stateVersion
               inputs
+              pkgs-unstable
               user
               hostAddress
               ;

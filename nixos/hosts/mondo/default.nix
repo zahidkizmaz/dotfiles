@@ -17,6 +17,7 @@ inputs.nix-darwin.lib.darwinSystem {
     ../../modules/dotfiles.nix
     ../../modules/nix-settings.nix
     ../../modules/nvim.nix
+    ../../modules/pkgs-unstable.nix
     ../../modules/terminal.nix
   ];
   specialArgs = {

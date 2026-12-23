@@ -1,12 +1,9 @@
 {
-  inputs,
   config,
   pkgs,
+  pkgs-unstable,
   ...
 }:
-let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-in
 {
   services = {
     usbmuxd.enable = true;

@@ -1,7 +1,4 @@
-{ pkgs, inputs, ... }:
-let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-in
+{ pkgs-unstable, ... }:
 {
   environment.systemPackages = with pkgs-unstable; [
     neovim

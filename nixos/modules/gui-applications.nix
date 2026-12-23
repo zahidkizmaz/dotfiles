@@ -1,11 +1,8 @@
 {
-  inputs,
   pkgs,
+  pkgs-unstable,
   ...
 }:
-let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-in
 {
   programs = {
     localsend.enable = true;

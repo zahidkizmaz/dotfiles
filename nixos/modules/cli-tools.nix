@@ -1,7 +1,4 @@
-{ pkgs, inputs, ... }:
-let
-  pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
-in
+{ inputs, pkgs-unstable, ... }:
 {
   # Upstream tags the module class "nixos"; its options also exist on darwin.
   imports = [ "${inputs.direnv-instant}/nixos.nix" ];

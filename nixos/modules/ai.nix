@@ -1,11 +1,11 @@
 {
   pkgs,
   inputs,
+  pkgs-unstable,
   ...
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  pkgs-unstable = import inputs.nixpkgs-unstable { inherit system; };
   llm-agents-pkgs = inputs.llm-agents.packages.${system};
 in
 {

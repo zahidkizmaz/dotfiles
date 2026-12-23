@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  pkgs-unstable,
   stateVersion,
   user,
   config,
@@ -15,12 +16,15 @@
   ];
 
   home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
     users = {
       "${user}" = import ./home.nix;
     };
     extraSpecialArgs = {
       inherit
         inputs
+        pkgs-unstable
         user
         stateVersion
         ;
