@@ -183,6 +183,15 @@
           };
         in
         mod.containers.${meta.cname}
+        // {
+          bindMounts = {
+            "/etc/age/lab.key" = {
+              hostPath = "/home/${user}/.config/age/lab.key";
+              isReadOnly = true;
+            };
+          }
+          // (mod.containers.${meta.cname}.bindMounts or { });
+        }
         // lib.optionalAttrs (containerCfg.hostname != "") {
           config = {
             imports = [

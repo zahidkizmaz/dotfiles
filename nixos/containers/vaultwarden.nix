@@ -21,12 +21,6 @@ in
     ephemeral = false;
     hostAddress = hostAddress;
     localAddress = localAddress;
-    bindMounts = {
-      "/etc/age/lab.key" = {
-        hostPath = "/home/${user}/.config/age/lab.key";
-        isReadOnly = true;
-      };
-    };
     config =
       {
         config,
@@ -54,7 +48,7 @@ in
             DOMAIN = tsUrl;
             ROCKET_ADDRESS = "127.0.0.1";
             ROCKET_PORT = webPort;
-            SIGNUPS_ALLOWED = true;
+            SIGNUPS_ALLOWED = false;
           };
         };
 

@@ -329,3 +329,10 @@ opencode/.config/opencode/node_modules/
 
 # VM disk images (never part of the flake source)
 *.qcow2
+
+# Runtime / shell artifacts
+/result
+zsh/.config/zsh/.zcompdump
+nushell/.config/nushell/history.sqlite3
+nushell/.config/nushell/history.txt
+nushell/.config/nushell/plugin.msgpackz

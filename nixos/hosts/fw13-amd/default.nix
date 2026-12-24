@@ -12,7 +12,7 @@ inputs.nixpkgs.lib.nixosSystem {
     "${inputs.nixpkgs}/nixos/modules/image/images.nix"
     inputs.nixos-hardware.nixosModules.framework-13-7040-amd
     ./configuration.nix
-    ../../modules/agenix.nix
+    ./agenix.nix
     ../../modules/attic-client.nix
     ../../modules/ai.nix
     ../../modules/bluetooth.nix

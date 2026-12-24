@@ -8,7 +8,7 @@
 }:
 {
   imports = [
-    inputs.agenix.nixosModules.default
+    (import ./container-agenix.nix { inherit inputs; })
   ]
   ++ lib.optionals (port != null) [
     (import ./tailscale-serve.nix {
@@ -17,14 +17,7 @@
       localPort = port;
     })
   ];
-  age = {
-    identityPaths = [ "/etc/age/lab.key" ];
-    secrets = {
-      tailscale-lab = {
-        file = ../secrets/tailscale-lab.age;
-      };
-    };
-  };
+  age.secrets.tailscale-lab.file = ../secrets/tailscale-lab.age;
 
   services = {
     tailscale = {

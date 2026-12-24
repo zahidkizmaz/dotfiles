@@ -14,7 +14,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ./containers.nix
     ./disko.nix
     ./hardware-configuration.nix
-    ../../modules/agenix.nix
+    ./agenix.nix
     ../../modules/attic-auto-builder.nix
     ../../modules/attic-client.nix
     ../../modules/better-shell.nix

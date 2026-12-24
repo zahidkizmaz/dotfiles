@@ -20,12 +20,6 @@ in
     ephemeral = false;
     hostAddress = hostAddress;
     localAddress = localAddress;
-    bindMounts = {
-      "/etc/age/lab.key" = {
-        hostPath = "/home/${user}/.config/age/lab.key";
-        isReadOnly = true;
-      };
-    };
     extraFlags = [
       "--capability=CAP_NET_ADMIN"
       "--capability=CAP_SYS_ADMIN"
@@ -51,16 +45,13 @@ in
           })
         ];
 
-        age = {
-          identityPaths = [ "/etc/age/lab.key" ];
-          secrets = {
-            companion_env = {
-              file = ../secrets/companion_env.age;
-            };
-            invidious_extra_conf = {
-              file = ../secrets/invidious_extra_conf.age;
-              mode = "0444";
-            };
+        age.secrets = {
+          companion_env = {
+            file = ../secrets/companion_env.age;
+          };
+          invidious_extra_conf = {
+            file = ../secrets/invidious_extra_conf.age;
+            mode = "0444";
           };
         };
 

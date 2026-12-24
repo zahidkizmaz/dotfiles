@@ -22,10 +22,6 @@ in
     hostAddress = hostAddress;
     localAddress = localAddress;
     bindMounts = {
-      "/etc/age/lab.key" = {
-        hostPath = "/home/${user}/.config/age/lab.key";
-        isReadOnly = true;
-      };
       "/mnt/books" = {
         hostPath = "/home/${user}/books";
         isReadOnly = false;

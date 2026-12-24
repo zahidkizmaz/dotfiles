@@ -12,7 +12,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ./configuration.nix
     ./containers.nix
     ./disko.nix
-    ../../modules/agenix.nix
+    ./agenix.nix
     ../../modules/attic-client.nix
     ../../modules/better-shell.nix
     ../../modules/bootloader-systemd.nix

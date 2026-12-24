@@ -44,12 +44,6 @@ in
     ephemeral = false;
     hostAddress = hostAddress;
     localAddress = localAddress;
-    bindMounts = {
-      "/etc/age/lab.key" = {
-        hostPath = "/home/${user}/.config/age/lab.key";
-        isReadOnly = true;
-      };
-    };
     config =
       {
         config,

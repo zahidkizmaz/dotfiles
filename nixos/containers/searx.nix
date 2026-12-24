@@ -19,12 +19,6 @@ in
     ephemeral = false;
     hostAddress = hostAddress;
     localAddress = localAddress;
-    bindMounts = {
-      "/etc/age/lab.key" = {
-        hostPath = "/home/${user}/.config/age/lab.key";
-        isReadOnly = true;
-      };
-    };
     config =
       {
         config,
@@ -46,14 +40,7 @@ in
           })
         ];
 
-        age = {
-          identityPaths = [ "/etc/age/lab.key" ];
-          secrets = {
-            searx-secret = {
-              file = ../secrets/searx-secret.age;
-            };
-          };
-        };
+        age.secrets.searx-secret.file = ../secrets/searx-secret.age;
 
         services.searx = {
           enable = true;
