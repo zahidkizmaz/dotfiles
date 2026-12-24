@@ -185,8 +185,8 @@
         mod.containers.${meta.cname}
         // {
           bindMounts = {
-            "/etc/age/lab.key" = {
-              hostPath = "/home/${user}/.config/age/lab.key";
+            "/etc/age/containers.key" = {
+              hostPath = "/home/${user}/.config/age/containers.key";
               isReadOnly = true;
             };
           }
