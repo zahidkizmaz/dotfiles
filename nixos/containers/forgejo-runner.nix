@@ -23,8 +23,8 @@ in
       "--capability=CAP_SYS_ADMIN"
     ];
     bindMounts = {
-      "/etc/ssh/lab" = {
-        hostPath = "/home/${user}/.ssh/lab";
+      "/etc/age/lab.key" = {
+        hostPath = "/home/${user}/.config/age/lab.key";
         isReadOnly = true;
       };
     };

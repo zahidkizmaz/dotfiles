@@ -5,6 +5,7 @@
   ];
 
   age = {
+    identityPaths = [ "/home/pi/.config/age/lab.key" ];
     secrets = {
       tailscale-lab.file = ../../secrets/tailscale-lab.age;
       restic-password.file = ../../secrets/restic-password.age;

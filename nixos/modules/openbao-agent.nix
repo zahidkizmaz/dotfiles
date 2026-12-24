@@ -27,7 +27,7 @@ in
         Renders `/run/openbao-agent/mcp-<name>` from the path's `token` field.
       '';
       example = {
-        trilium = "secret/data/mcp/trilium";
+        mcphub = "secret/data/mcp/mcphub/fw13";
       };
     };
 

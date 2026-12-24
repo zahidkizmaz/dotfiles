@@ -18,7 +18,7 @@
     })
   ];
   age = {
-    identityPaths = [ "/etc/ssh/lab" ];
+    identityPaths = [ "/etc/age/lab.key" ];
     secrets = {
       tailscale-lab = {
         file = ../secrets/tailscale-lab.age;
