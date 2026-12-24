@@ -132,9 +132,9 @@
             cname = "opengym";
             ip = "192.168.100.32";
           };
-          infisical = {
-            path = ./infisical.nix;
-            cname = "infisical";
+          vaultwarden = {
+            path = ./vaultwarden.nix;
+            cname = "vaultwarden";
             ip = "192.168.100.33";
           };
           matrix = {

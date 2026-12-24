@@ -101,7 +101,7 @@
         enable = true;
         hostname = "gym";
       };
-      infisical = {
+      vaultwarden = {
         enable = true;
         hostname = "vault";
       };
@@ -172,9 +172,10 @@
           backupFolderName = "trilium";
         }
         {
-          name = "infisical";
-          containerPath = "/var/lib/infisical";
-          backupFolderName = "infisical";
+          name = "vaultwarden";
+          containerPath = "/var/lib/vaultwarden";
+          backupFolderName = "vaultwarden";
+          stopService = "vaultwarden";
         }
         {
           name = "paperless";

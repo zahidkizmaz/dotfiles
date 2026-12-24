@@ -90,7 +90,7 @@ in
           containers = {
             invidious-companion = {
               autoStart = true;
-              image = "quay.io/invidious/invidious-companion@sha256:5642790b67c2ce655a630dbff1342051bd98674abc8e469551117a3d4b6bedcc";
+              image = "quay.io/invidious/invidious-companion@sha256:1af9181595a226338ee3133cce04b34af4fd6491de12928496ec4df3067a181a";
               ports = [ "127.0.0.1:8282:8282" ];
               volumes = [
                 "companioncache:/var/tmp/youtubei.js:rw"

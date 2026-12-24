@@ -17,7 +17,6 @@ in
         rtk
       ])
       ++ (with pkgs-unstable; [
-        infisical
         ollama
       ]);
   };
