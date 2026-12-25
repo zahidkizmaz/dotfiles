@@ -50,6 +50,26 @@ stow-linux: _stow-common
 stow-mac: _stow-common
     just stow herdr
 
+# Copy one age key to ~/.config/age/ on a host
+copy-age-key file host:
+    ./nixos/bin/copy-age-key.sh "{{ file }}" "{{ host }}"
+
+# Copy all age keys to their hosts
+setup-age-keys:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src="${AGE_KEY_DIR:-$HOME/.config/age}"
+    for key in lab.key containers.key pi4b.key; do
+      [[ -f "$src/$key" ]] || { echo "ERROR: missing $src/$key" >&2; exit 1; }
+    done
+    ./nixos/bin/copy-age-key.sh "$src/lab.key" nuc-g5
+    ./nixos/bin/copy-age-key.sh "$src/lab.key" y5070
+    ./nixos/bin/copy-age-key.sh "$src/lab.key" pi4b
+    ./nixos/bin/copy-age-key.sh "$src/lab.key" pi5
+    ./nixos/bin/copy-age-key.sh "$src/containers.key" nuc-g5
+    ./nixos/bin/copy-age-key.sh "$src/containers.key" y5070
+    ./nixos/bin/copy-age-key.sh "$src/pi4b.key" pi4b
+
 gen-pi4b-sd-image:
     nix build .#nixosConfigurations.pi4b.config.system.build.sdImage -o ./pi4b.sd
 

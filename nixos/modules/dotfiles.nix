@@ -31,6 +31,15 @@ let
     ];
     text = builtins.readFile ../bin/netlimit.sh;
   };
+  copy-age-key = pkgs.writeShellApplication {
+    name = "copy-age-key";
+    runtimeInputs = with pkgs; [
+      bash
+      coreutils
+      openssh
+    ];
+    text = builtins.readFile ../bin/copy-age-key.sh;
+  };
 in
 {
   environment.systemPackages =
@@ -43,6 +52,7 @@ in
       download-dotfiles
       link-dotfiles
       daily-update
+      copy-age-key
     ]
     ++ lib.optional stdenv.hostPlatform.isLinux netlimit;
 }
