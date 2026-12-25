@@ -80,7 +80,7 @@ set foldlevelstart=99
 vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
   callback = function()
-    vim.hl.on_yank({ timeout = 250 })
+    vim.hl.hl_op()
   end,
 })
 vim.api.nvim_create_autocmd("VimResized", {

@@ -8,6 +8,22 @@
   user,
   ...
 }:
+let
+  typecoverResume = pkgs.writeShellScript "surface-typecover-resume" ''
+    ${pkgs.coreutils}/bin/sleep 1
+    for intf in /sys/bus/usb/drivers/usbhid/*:1.3; do
+      [ -e "$intf" ] || continue
+      dev=$(${pkgs.coreutils}/bin/dirname "$(${pkgs.coreutils}/bin/readlink -f "$intf")")
+      [ "$(cat "$dev/idVendor" 2>/dev/null)" = "045e" ] || continue
+      [ "$(cat "$dev/idProduct" 2>/dev/null)" = "09b5" ] || continue
+      name=$(${pkgs.coreutils}/bin/basename "$intf")
+      echo "$name" > /sys/bus/usb/drivers/usbhid/unbind
+      ${pkgs.coreutils}/bin/sleep 0.5
+      echo "$name" > /sys/bus/usb/drivers/usbhid/bind
+      ${pkgs.util-linux}/bin/logger -t surface-typecover-resume "rebound $name after resume"
+    done
+  '';
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -96,11 +112,19 @@
         ;
     };
   };
+  powerManagement.resumeCommands = "${typecoverResume}";
+
   nix.settings.trusted-users = [
     "root"
     "${user}"
     "@wheel"
   ];
+
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    SystemMaxFileSize = "50M";
+    MaxRetentionSec = "30d";
+  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   system.stateVersion = stateVersion;

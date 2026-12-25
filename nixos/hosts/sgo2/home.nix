@@ -316,7 +316,6 @@ in
     '';
     ".config/cosmic/com.system76.CosmicComp/v1/cursor_shake_to_find" = cosmicFile "false";
     ".config/cosmic/com.system76.CosmicComp/v1/autotile" = cosmicFile "true";
-    ".config/cosmic/com.system76.CosmicComp/v1/decoration_preference" = cosmicFile "ClientSide";
   }
   // themeOverrides "com.system76.CosmicTheme.Dark"
   // themeOverrides "com.system76.CosmicTheme.Light"
