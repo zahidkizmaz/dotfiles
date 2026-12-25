@@ -96,18 +96,20 @@ update:
 switch host=hostname:
     nh os switch --hostname {{ host }} --diff always
 
+# Build a host's config without activating it (args: host [flake] [diff])
+build host=hostname flake="" diff="always":
+    nh os build --hostname {{ if flake != "" { flake } else { host } }} --diff {{ diff }}
+
 # Build, show the diff, and set this machine to boot into the new config (no live switch)
 boot host=hostname:
     nh os boot --hostname {{ host }} --diff always
 
-# Deploy to a remote host over SSH, showing the package diff
-# pass diff=never for the first deploy to a host whose running system lacks dix
-# and whose closure isn't in the local store
-deploy host flake="" diff="always":
+# Deploy to a remote host over SSH (args: host [flake] [diff])
+deploy host flake="" diff="auto":
     nh os switch --hostname {{ if flake != "" { flake } else { host } }} --target-host {{ host }} --diff {{ diff }}
 
-# Deploy to a remote host and make it boot into the new config (no live switch)
-deploy-boot host flake="" diff="always":
+# Deploy to a remote host and make it boot into the new config (args: host [flake] [diff])
+deploy-boot host flake="" diff="auto":
     nh os boot --hostname {{ if flake != "" { flake } else { host } }} --target-host {{ host }} --diff {{ diff }}
 
 # Validate the whole flake across all systems
