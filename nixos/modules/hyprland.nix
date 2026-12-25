@@ -9,9 +9,12 @@
     hyprland.enable = true;
     hyprland.package = pkgs-unstable.hyprland;
   };
-  services.gnome = {
-    gnome-keyring.enable = true;
-    gcr-ssh-agent.enable = false;
+  services = {
+    blueman.enable = true;
+    gnome = {
+      gnome-keyring.enable = true;
+      gcr-ssh-agent.enable = false;
+    };
   };
   security.polkit.enable = true;
 

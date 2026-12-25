@@ -14,11 +14,11 @@ inputs.nixpkgs.lib.nixosSystem {
     ../../modules/bootloader-systemd.nix
     ../../modules/chromium-based-browsers.nix
     ../../modules/cli-tools.nix
+    ../../modules/cosmic.nix
     ../../modules/default-user.nix
     ../../modules/documentation.nix
     ../../modules/dotfiles.nix
     ../../modules/gc.nix
-    ../../modules/gnome.nix
     ../../modules/gui-applications.nix
     ../../modules/nh.nix
     ../../modules/nix-settings.nix
@@ -31,7 +31,6 @@ inputs.nixpkgs.lib.nixosSystem {
     ../../modules/tailscale.nix
     ../../modules/terminal.nix
     ../../modules/vm-variant.nix
-    ../../modules/waydroid.nix
     ../../modules/wayland-env.nix
     ../../modules/wlan.nix
     ../../modules/home-assistant/home_assistant_desktop_entry.nix
