@@ -184,6 +184,7 @@
         in
         mod.containers.${meta.cname}
         // {
+          timeoutStartSec = "5min";
           bindMounts = {
             "/etc/age/containers.key" = {
               hostPath = "/home/${user}/.config/age/containers.key";

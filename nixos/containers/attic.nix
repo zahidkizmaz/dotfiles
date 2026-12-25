@@ -79,6 +79,7 @@ in
             listen = "[::]:${toString port}";
           };
         };
+        systemd.services.atticd.serviceConfig.TimeoutStopSec = "20s";
         system.stateVersion = stateVersion;
       };
   };
