@@ -46,6 +46,16 @@
     ];
   };
 
+  systemd.tmpfiles.rules = [
+    "d /var/lib/cosmic-greeter/.local 0755 cosmic-greeter cosmic-greeter -"
+    "d /var/lib/cosmic-greeter/.local/state 0755 cosmic-greeter cosmic-greeter -"
+    "d /var/lib/cosmic-greeter/.local/state/cosmic 0755 cosmic-greeter cosmic-greeter -"
+    "d /var/lib/cosmic-greeter/.local/state/cosmic/com.system76.CosmicOSK 0755 cosmic-greeter cosmic-greeter -"
+    "d /var/lib/cosmic-greeter/.local/state/cosmic/com.system76.CosmicOSK/v1 0755 cosmic-greeter cosmic-greeter -"
+    "f /var/lib/cosmic-greeter/.local/state/cosmic/com.system76.CosmicOSK/v1/ime_activation 0644 cosmic-greeter cosmic-greeter - false"
+    "f /var/lib/cosmic-greeter/.local/state/cosmic/com.system76.CosmicOSK/v1/function_row 0644 cosmic-greeter cosmic-greeter - true"
+  ];
+
   xdg = {
     terminal-exec = {
       enable = true;

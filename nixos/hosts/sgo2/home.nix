@@ -1,10 +1,23 @@
 {
   config,
+  lib,
+  pkgs,
   user,
   stateVersion,
   ...
 }:
 let
+  catppuccinCosmicTheme = pkgs.runCommand "catppuccin-mocha-mauve.ron" { } ''
+    sed \
+      -e 's/is_frosted: false,/frosted: ExtremelyLow,\n    frosted_windows: false,\n    frosted_system_interface: false,\n    frosted_panel: false,\n    frosted_applets: false,\n    frosted_maximized_apps: false,/' \
+      -e 's/gaps: (0, 8)/gaps: (0, 4)/' \
+      ${
+        pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/catppuccin/cosmic-desktop/95e81098042dd2102f0b258f6990f886c5759692/themes/cosmic-settings/catppuccin-mocha-mauve%2Bround.ron";
+          hash = "sha256-/XUIANPnrO/nRHXMfjIWb+sNmSjNGIaLU4EJ/HP7IMI=";
+        }
+      } > $out
+  '';
   workspaceKey = i: key: ''
     (
         modifiers: [Ctrl],
@@ -64,16 +77,29 @@ let
     force = true;
     text = text;
   };
-  themeOverrides = prefix: {
-    ".config/cosmic/${prefix}/v2/frosted" = cosmicFile "ExtremelyLow";
-    ".config/cosmic/${prefix}/v2/frosted_windows" = cosmicFile "false";
-    ".config/cosmic/${prefix}/v2/frosted_system_interface" = cosmicFile "false";
-    ".config/cosmic/${prefix}/v2/frosted_panel" = cosmicFile "false";
-    ".config/cosmic/${prefix}/v2/frosted_applets" = cosmicFile "false";
-    ".config/cosmic/${prefix}/v2/frosted_maximized_apps" = cosmicFile "false";
-  };
   dockOverrides = {
     ".config/cosmic/com.system76.CosmicPanel/v1/entries" = cosmicFile ''["Panel", "Dock"]'';
+    ".config/cosmic/com.system76.CosmicPanel.Panel/v1/plugins_wings" = cosmicFile ''
+      Some((
+          [
+              "com.system76.CosmicPanelWorkspacesButton",
+              "com.system76.CosmicPanelAppButton",
+          ],
+          [
+              "com.system76.CosmicAppletInputSources",
+              "com.system76.CosmicAppletA11y",
+              "com.system76.CosmicAppletOsk",
+              "com.system76.CosmicAppletStatusArea",
+              "com.system76.CosmicAppletTiling",
+              "com.system76.CosmicAppletAudio",
+              "com.system76.CosmicAppletBluetooth",
+              "com.system76.CosmicAppletNetwork",
+              "com.system76.CosmicAppletBattery",
+              "com.system76.CosmicAppletNotifications",
+              "com.system76.CosmicAppletPower",
+          ],
+      ))
+    '';
     ".config/cosmic/com.system76.CosmicPanel.Dock/v1/name" = cosmicFile ''"Dock"'';
     ".config/cosmic/com.system76.CosmicPanel.Dock/v1/anchor" = cosmicFile "Bottom";
     ".config/cosmic/com.system76.CosmicPanel.Dock/v1/anchor_gap" = cosmicFile "false";
@@ -316,12 +342,30 @@ in
     '';
     ".config/cosmic/com.system76.CosmicComp/v1/cursor_shake_to_find" = cosmicFile "false";
     ".config/cosmic/com.system76.CosmicComp/v1/autotile" = cosmicFile "true";
+    # COSMIC 1.12 auto-shows for every text field regardless of input device.
+    # Keep auto-show off and use the panel keyboard button.
+    ".local/state/cosmic/com.system76.CosmicOSK/v1/ime_activation" = cosmicFile "false";
+    ".local/state/cosmic/com.system76.CosmicOSK/v1/function_row" = cosmicFile "true";
   }
-  // themeOverrides "com.system76.CosmicTheme.Dark"
-  // themeOverrides "com.system76.CosmicTheme.Light"
-  // themeOverrides "com.system76.CosmicTheme.Dark.Builder"
-  // themeOverrides "com.system76.CosmicTheme.Light.Builder"
   // dockOverrides;
+
+  home.activation.cosmicTheme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    ${pkgs.cosmic-settings}/bin/cosmic-settings appearance import ${catppuccinCosmicTheme}
+  '';
+
+  systemd.user.services.rot8 = {
+    Unit = {
+      Description = "Auto-rotate display from accelerometer";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.rot8}/bin/rot8 --display eDP-1";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
 
   programs.home-manager.enable = true;
   home.stateVersion = stateVersion;

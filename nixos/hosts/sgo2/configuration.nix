@@ -40,7 +40,6 @@ in
   ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
-  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
   boot.extraModulePackages = [ ];
   boot.blacklistedKernelModules = [ "ipu3_imgu" ]; # block camera because it breaks wireplumber and sound
 
@@ -69,6 +68,7 @@ in
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/047c901f-696a-444e-ae42-59f9ba7d42a2";
     fsType = "ext4";
+    options = [ "noatime" ];
   };
 
   fileSystems."/boot" = {
