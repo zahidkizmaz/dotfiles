@@ -13,6 +13,7 @@ stow arg:
 _stow-common:
     just stow atuin
     just stow bat
+    just stow billion-context
     just stow copyq
     just stow ctags
     just stow direnv

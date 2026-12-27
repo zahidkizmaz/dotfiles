@@ -1,9 +1,18 @@
 {
   "mcpServers": {
     "context7": {
-      "url": "https://mcp.context7.com/mcp",
-      "protocolVersion": "auto",
-      "description": "Versioned official documentation for libraries and frameworks."
+      "url": "https://mcp.quoll-ratio.ts.net/mcp/context7",
+      "headers": {
+        "Authorization": "!echo -n 'Bearer '$(cat /run/openbao-agent/mcp-mcphub)"
+      },
+      "description": "Versioned official documentation for libraries and frameworks (via MCPHub)."
+    },
+    "cve-mcp": {
+      "url": "https://mcp.quoll-ratio.ts.net/mcp/cve-mcp",
+      "headers": {
+        "Authorization": "!echo -n 'Bearer '$(cat /run/openbao-agent/mcp-mcphub)"
+      },
+      "description": "CVE/vulnerability intelligence: NVD, EPSS, CISA KEV, GHSA, OSV, MITRE ATT&CK, and more (via MCPHub)."
     },
     "playwright": {
       "command": "npx",

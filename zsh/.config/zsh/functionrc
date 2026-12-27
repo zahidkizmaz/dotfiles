@@ -139,12 +139,12 @@ function pibox() {
       ;;
   esac
 
-  # ~/.pi and ~/.config/mcp hold stow symlinks (settings.json, AGENTS.md,
-  # mcp.json) whose targets live outside the sandbox. bwrap cannot mount a file
-  # over a symlink, so bind the resolved target directory instead. Ancestors are
-  # created top-down so the relative symlinks resolve without naming the
-  # dotfiles repo here.
-  local settings_real pi_dir mcp_real d
+  # ~/.pi, ~/.config/mcp and ~/.config/billion-context hold stow symlinks
+  # (settings.json, AGENTS.md, mcp.json, billion-context.json) whose targets
+  # live outside the sandbox. bwrap cannot mount a file over a symlink, so bind
+  # the resolved target directory instead. Ancestors are created top-down so
+  # the relative symlinks resolve without naming the dotfiles repo here.
+  local settings_real pi_dir mcp_real bc_real d
   local -a stow_dirs bwrap_args
   stow_dirs=()
   settings_real=$(readlink -f "$HOME/.pi/agent/settings.json" 2>/dev/null)
@@ -157,6 +157,7 @@ function pibox() {
     done
   fi
   mcp_real=$(readlink -f "$HOME/.config/mcp/mcp.json" 2>/dev/null)
+  bc_real=$(readlink -f "$HOME/.config/billion-context/billion-context.json" 2>/dev/null)
 
   bwrap_args=(
     --die-with-parent
@@ -194,6 +195,9 @@ function pibox() {
   fi
   if [ -n "$mcp_real" ]; then
     bwrap_args+=(--ro-bind "${mcp_real:h}" "$HOME/.config/mcp")
+  fi
+  if [ -n "$bc_real" ]; then
+    bwrap_args+=(--ro-bind "${bc_real:h}" "$HOME/.config/billion-context")
   fi
   bwrap_args+=(
     --bind "$cwd" "$cwd"
