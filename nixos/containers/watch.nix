@@ -87,6 +87,10 @@ in
                 "companioncache:/var/tmp/youtubei.js:rw"
               ];
               environmentFiles = [ config.age.secrets.companion_env.path ];
+              environment = {
+                JOBS_YOUTUBE_SESSION_FREQUENCY = "*/30 * * * *";
+                CAPTIONS_ENABLED = "false";
+              };
             };
           };
         };
