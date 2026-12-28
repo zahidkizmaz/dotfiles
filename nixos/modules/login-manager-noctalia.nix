@@ -1,18 +1,15 @@
 { pkgs, pkgs-unstable, ... }:
 let
-  # https://github.com/noctalia-dev/noctalia-greeter/pull/183
-  # PR #183: start fingerprint auth without pressing Enter. Not merged yet, so
-  # track the fork's `fingerprint-autostart` branch instead of the released
-  # version from unstable. The fork is still 1.7.0; keep version in sync so
-  # versionCheckHook passes (it compares the binary's --version against the
-  # derivation version).
+  # PR #183 (auto-start fingerprint auth) merged upstream; track latest master
+  # until nixpkgs-unstable catches up. version must match what the binary
+  # reports so versionCheckHook passes.
   noctalia-greeter = pkgs-unstable.noctalia-greeter.overrideAttrs (_: {
-    version = "1.7.0";
+    version = "1.7.3";
     src = pkgs-unstable.fetchFromGitHub {
-      owner = "AdityaKr015";
+      owner = "noctalia-dev";
       repo = "noctalia-greeter";
-      rev = "3d6d1630254a2e6b2d3a7b000a78ba3094772183";
-      hash = "sha256-XEC+T5rPL7JcmrC02DB0seply1SDqJ8EY/CpoJXT3KY=";
+      rev = "a04fae5435fa98f2cb6404e63593801ad0d37026";
+      hash = "sha256-x781SYrYsYcHHNUC5mR31okEQ8IfvwZAs3BrYD3U3t4=";
     };
   });
 in

@@ -12,6 +12,7 @@ in
   environment = {
     systemPackages =
       (with llm-agents-pkgs; [
+        herdr
         opencode
         pi
         rtk
